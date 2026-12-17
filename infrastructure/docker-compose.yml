@@ -1,0 +1,3 @@
+services:
+  db: {image: postgres:16-alpine, environment: {POSTGRES_DB: career_intelligence, POSTGRES_USER: ci, POSTGRES_PASSWORD: ci-local-only}, ports: ["5432:5432"]}
+  api: {build: ../apps/api, environment: {DATABASE_URL: postgresql://ci:ci-local-only@db:5432/career_intelligence}, ports: ["8000:8000"]}
